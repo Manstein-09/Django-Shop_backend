@@ -4,13 +4,26 @@ from django.db.models import Q
 
 def product_list(request):
     search_query = request.GET.get('search','')
-    
+    category_filter = request.GET.get('category', '')
+    uom_filter = request.GET.get('uom', '')
     if search_query:
         products = Product.objects.filter(name__icontains=search_query)
     else:
         products = Product.objects.all()
 
-    return render(request, 'product_list.html', {'products': products})
+    if category_filter:
+        products = products.filter(category=category_filter)
+    else:
+        products = products.all()
+
+    if uom_filter:
+        products = products.filter(uom=uom_filter)
+    else:
+        products = products.all()
+    
+    categories = Product.objects.values_list('category', flat=True).distinct()
+    uoms = Product.objects.values_list('uom', flat=True).distinct()
+    return render(request, 'product_list.html', {'products': products, 'categories': categories, 'uoms': uoms})
 
 def index(request):
     productcount = Product.objects.count()

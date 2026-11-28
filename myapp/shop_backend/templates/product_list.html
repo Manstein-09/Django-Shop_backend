@@ -5,7 +5,19 @@
 
 <form method="get" action="{% url 'product_list' %}" class="product-search">
     <input type="search" name="search" value="{{ request.GET.q }}" placeholder="Поиск товара">
+    <select name="category">
+        <option value="">Все категории</option>
+        {% for category in categories %}
+            <option value="{{ category }}" {% if request.GET.category == category %}selected{% endif %}>{{ category }}</option>
+        {% endfor %}
+    </select>
     <button type="submit">Найти</button>
+    <select name = "uom">
+        <option value="">Все единицы измерения</option>
+        {% for uom in uoms %}
+            <option value="{{ uom }}" {% if request.GET.uom == uom %}selected{% endif %}>{{ uom }}</option>
+        {% endfor %}
+    </select>
 </form>
 
 <br>
@@ -17,7 +29,8 @@
                 <h2>{{ product.name }}</h2>
                 <p>{{ product.description }}</p>
                 <p class="product-price"> Цена: {{ product.price }} тг</p>
-                <p style = "font-size:12px;" > Категория {{product.category}}</p>
+                <p style = "font-size:12px;" > Категория: {{product.category}}</p>
+                <p style = "font-size:12px;" > Единица измерения: {{product.uom}}</p>
                 <a class="product-details-btn" href="{% url 'product_details' product.id %}">Подробнее</a>
             </div>
         {% endfor %}
