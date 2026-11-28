@@ -1,5 +1,5 @@
 from .models import Product
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 from django.db.models import Q
 
 def product_list(request):
@@ -37,3 +37,15 @@ def product_details(request, product_id):
 
     product = Product.objects.filter(id=product_id).first()
     return render(request, 'product_details.html', {'product': product})
+
+
+def add_to_cart(request, product_id):
+    product = Product.objects.get(id=product_id)
+    
+    if product:
+        cart = request.session.get('cart', [])
+        cart.append(product.id)
+
+        request.session['cart'] = cart
+        
+    return redirect(request.META.get('HTTP_REFERER', '/'))

@@ -31,7 +31,13 @@
                 <p class="product-price"> Цена: {{ product.price }} тг</p>
                 <p style = "font-size:12px;" > Категория: {{product.category}}</p>
                 <p style = "font-size:12px;" > Единица измерения: {{product.uom}}</p>
+    <div style = "display:flex; justify-content:space-between; align-items:center;">
                 <a class="product-details-btn" href="{% url 'product_details' product.id %}">Подробнее</a>
+                <form method="post" action="{% url 'add_to_cart' product.id %}">
+                    {% csrf_token %}
+                    <button type="submit">Добавить в корзину</button>
+                </form>
+            </div>
             </div>
         {% endfor %}
     </div>

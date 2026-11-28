@@ -10,20 +10,35 @@
 <body>
     <header>
         <nav>
-            <ul>
-                <li><a href="/">Home</a></li>
-                <li><a href="{% url 'product_list' %}">Products</a></li>
-                <li><a href="{% url 'info' %}">Info</a></li>
-                {% if user.is_authenticated %}
-                <li>Привет, {{user.username}}!</li>
-                    <form method="post" action="{% url 'logout' %}">
-                        {% csrf_token %}
-                        <button type="submit">Logout</button>
-                    </form>
-                {% else %}
-                    <li><a href="{% url 'login' %}">Login</a></li>
-                {% endif %}
-            </ul>
+            <div style = "display:flex; justify-content:space-between; align-items:center;">
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="{% url 'product_list' %}">Products</a></li>
+                    <li><a href="{% url 'info' %}">Info</a></li>
+                    {% if user.is_authenticated %}
+                    <li>Привет, {{user.username}}!</li>
+                        <form method="post" action="{% url 'logout' %}">
+                            {% csrf_token %}
+                            <button type="submit">Logout</button>
+                        </form>
+                    {% else %}
+                        <li><a href="{% url 'login' %}">Login</a></li>
+                    {% endif %}
+                </ul>
+                <ul>
+                    <button>
+                        <span>🛒</span>
+                        <span id ="cart-count">
+                            {% if request.session.cart %}
+                                {{ request.session.cart|length }}
+                            {% else %}
+                                0
+                            {% endif %}
+
+                        </span>
+                    </button>
+                </ul>
+            </div>
         </nav>
     </header>
     <main>
