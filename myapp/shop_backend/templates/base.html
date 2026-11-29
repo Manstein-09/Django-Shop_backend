@@ -27,7 +27,7 @@
                 </ul>
                 <ul>
                     <button>
-                        <span>🛒</span>
+                        <a href="{% url 'cart' %}">🛒</a>
                         <span id ="cart-count">
                             {% if request.session.cart %}
                                 {{ request.session.cart|length }}

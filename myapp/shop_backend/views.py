@@ -49,3 +49,14 @@ def add_to_cart(request, product_id):
         request.session['cart'] = cart
         
     return redirect(request.META.get('HTTP_REFERER', '/'))
+def cart(request):
+    cart = request.session.get('cart', [])
+    products = Product.objects.filter(id__in=cart)
+    total_price = sum(product.price for product in products)
+    cart_items = []
+    for product in products:
+        quantity = cart.count(product.id)
+        cart_items.append({'name': product.name, 'price': product.price, 'quantity': quantity, 'sum_price': product.price * quantity})
+
+
+    return render(request, 'cart.html', {'products': products, 'total_price': total_price, 'cart_items': cart_items})

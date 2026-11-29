@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Shopping Cart{% endblock %}
+{% block content %}
+
+{%if cart_items %}
+<h1>Shopping Cart</h1>
+<table>
+    <thead>
+        <tr>
+            <th>Продукт</th>
+            <th>Количество</th>
+            <th>Цена</th>
+            <th>Итого</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in cart_items %}
+        <tr>
+            <td>{{ item.name }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ item.price }} тг</td>
+            <td>{{ item.sum_price }} тг</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<p>Total: {{ total_price }} тг</p>
+{% else %}
+<h1>Твоя корзина пуста</h1>
+{% endif %}
+{% endblock %}
